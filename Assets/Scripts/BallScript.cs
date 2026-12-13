@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class BallScript : MonoBehaviour
 {
@@ -20,6 +21,8 @@ public class BallScript : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         move = GetComponent<PlayerInput>().actions["Move"];
+        Physics.gravity = new Vector3(0f, -10f, 0f);   
+        Time.timeScale = 1f;   
     }
 
     void Update()
@@ -27,6 +30,10 @@ public class BallScript : MonoBehaviour
         movement = move.ReadValue<Vector2>();
         forceDirection.x = movement.x * force;
         forceDirection.z = movement.y * force;
+        if (transform.position.y < -10f)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
 
     private void FixedUpdate()
